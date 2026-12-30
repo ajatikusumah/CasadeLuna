@@ -6,34 +6,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css?v=20261230-final" />
 <meta name="p:domain_verify" content="77114428799fdefd2e52c43c88bbd633"/>
 <style>
-/* Homepage editorial: one photo-led hero, then a curated reading list. */
-.home-hero.home-slider-hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:0;min-height:0;padding:0;align-items:stretch;background:var(--navy);color:#fff}
-.home-slider-hero .home-hero-copy{align-self:center;padding:clamp(34px,5.5vw,84px) clamp(26px,5.5vw,84px);max-width:none}
-.home-slider-hero h1{color:#fff;font-size:clamp(36px,4.6vw,64px)}
-.home-slider-hero .eyebrow{color:#f1d19e}
-.home-slider-hero .hero-intro{color:#e4e9ed;font-size:16px;max-width:460px}
-.home-slider-hero .button-row{gap:10px}
-.home-slider-hero .button--dark{background:#f3e5d0;color:var(--navy);border-color:#f3e5d0}
-.home-slider-hero .button--outline{color:#fff;border-color:#e4e9ed}
-.home-slider-hero :focus-visible{outline-color:#f1d19e}
-.home-slider{display:flex;flex-direction:column;min-width:0;min-height:0;background:#e5d1b2;color:var(--navy)}
-.home-slides{position:relative;isolation:isolate;flex:1;min-height:420px;overflow:hidden;background:#ded6c8}
-.home-slide{display:block;position:absolute;inset:0;margin:0}
-.home-slide img{width:100%;height:100%;object-fit:cover;object-position:center var(--focal,55%)}
-.home-slide:hover img{filter:brightness(.96)}
-.home-slide:focus-visible{outline-offset:-5px}
-.home-slide:focus-visible img{outline:3px solid #f1d19e;outline-offset:-5px}
-.home-slide-caption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:45px 24px 18px;background:linear-gradient(transparent,rgba(9,23,39,.9));color:#fff}
-.home-slide-caption strong{display:block;font:600 clamp(20px,2.5vw,30px)/1.15 var(--serif)}
-.home-slide-caption small{display:block;margin-top:4px;font:500 12px/1.35 var(--sans);color:#fff}
-.home-slide-caption>span:last-child{font-size:23px}
-.home-slider-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 18px;background:var(--cream);border-top:1px solid var(--line)}
-.home-slider-controls button{min-width:44px;height:44px;border:0;background:transparent;color:var(--navy);cursor:pointer}
-.home-slider-controls button:hover{background:rgba(19,43,69,.08)}
-.home-slider-controls button:focus-visible{outline-color:var(--terracotta)}
-.home-slider-count{font-size:12px;letter-spacing:.10em;color:var(--navy);font-variant-numeric:tabular-nums}
-.home-slider-nav{display:flex;align-items:center;gap:2px}
-.home-slider-pause{font-size:12px;font-weight:600;padding:0 8px}
+/* Cinematic story hero: full-bleed photography and an interactive portrait reel. */
+.home-hero.cinema-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end;gap:clamp(28px,4vw,64px);min-height:clamp(590px,75vh,850px);padding:clamp(70px,10vh,140px) 5vw clamp(34px,5vh,62px);overflow:hidden;background:#152532;color:#fff;border:0}
+.cinema-backdrop{position:absolute;z-index:-2;inset:0;overflow:hidden;pointer-events:none}
+.cinema-background{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:var(--focal,center);opacity:0;transform:scale(1.025);transition:opacity .85s ease,transform 7s linear}
+.cinema-background.is-active{opacity:1;transform:scale(1)}
+.cinema-hero::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(10,22,33,.91) 0%,rgba(10,22,33,.68) 28%,rgba(10,22,33,.20) 67%,rgba(10,22,33,.12) 100%),linear-gradient(0deg,rgba(8,18,29,.86),rgba(8,18,29,.08) 68%,rgba(8,18,29,.12));pointer-events:none}
+.cinema-copy{min-width:0;align-self:end;padding-bottom:54px;max-width:600px;text-shadow:0 2px 22px #091827}
+.cinema-copy .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.15em;color:#f9dba7;margin-bottom:16px}
+.cinema-copy h1{color:#fff;font-size:clamp(48px,5.2vw,84px);line-height:.98;letter-spacing:-.04em;margin:0 0 22px;max-width:12ch}
+.cinema-copy .hero-intro{color:#fff;font-size:clamp(15px,1.2vw,17px);line-height:1.65;max-width:39ch;margin:0 0 28px}
+.cinema-copy .button{box-shadow:none;text-shadow:none}
+.cinema-copy .button--dark{background:#f0d5a6;border-color:#f0d5a6;color:#132b45}
+.cinema-copy .button--outline{background:rgba(12,25,38,.38);border-color:rgba(255,255,255,.8);color:#fff}
+.cinema-reel{min-width:0;align-self:end}
+.cinema-reel-heading{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:15px}
+.cinema-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.1vw,18px);align-items:end}
+.cinema-card{appearance:none;display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.38);border-radius:12px;text-align:left;min-width:0;width:100%;aspect-ratio: .65;overflow:hidden;padding:12px;color:#fff;background:#172c3e;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.23);transition:transform .35s,border-color .35s,box-shadow .35s}
+.cinema-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focal,center)}
+.cinema-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,18,31,.94),rgba(7,18,31,0) 70%)}
+.cinema-card:hover,.cinema-card[aria-pressed="true"]{transform:translateY(-9px);border-color:#f0d5a6;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.cinema-card[aria-pressed="true"]{outline:2px solid #f0d5a6;outline-offset:-3px}
+.cinema-card small{color:#f7dfb8;font-size:10px;line-height:1.3;margin-bottom:4px}
+.cinema-card strong{font:600 clamp(15px,1.45vw,22px)/1.14 var(--serif);overflow-wrap:anywhere}
+.cinema-controls{display:flex;align-items:center;gap:12px;margin-top:24px}
+.cinema-controls button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;color:#fff;border:1px solid rgba(255,255,255,.68);border-radius:50%;background:rgba(11,24,38,.45);cursor:pointer;line-height:1;font-size:20px}
+.cinema-controls button:hover{background:#f0d5a6;color:#132b45}
+.cinema-controls .cinema-pause{width:auto;flex:0 0 auto;padding:0 12px;border-radius:22px;font-size:12px;font-weight:600}
+.cinema-track{height:2px;background:rgba(255,255,255,.3);position:relative;flex:1;min-width:16px}
+.cinema-track span{display:block;width:25%;height:100%;background:#f0d5a6;transition:width .4s}
+.cinema-count{color:#fff;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700;white-space:nowrap}
+.cinema-hero [hidden]{display:none!important}
+.cinema-hero :focus-visible{outline:3px solid #f0d5a6;outline-offset:4px}
+.cinema-card:focus-visible{outline-offset:3px}
+@media(max-width:1050px){.home-hero.cinema-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;padding-left:4vw;padding-right:4vw}.cinema-card{padding:10px}.cinema-copy h1{font-size:clamp(43px,5vw,65px)}}
+@media(max-width:760px){.home-hero.cinema-hero{display:grid;grid-template-columns:1fr;gap:28px;min-height:690px;padding:clamp(135px,28vh,240px) 7vw 30px;align-items:end}.cinema-hero::before{background:linear-gradient(0deg,rgba(9,20,31,.96) 0%,rgba(9,20,31,.91) 25%,rgba(9,20,31,.63) 59%,rgba(9,20,31,.10) 100%)}.cinema-background{object-position:var(--focal,center)}.cinema-copy{padding:0;max-width:100%}.cinema-copy h1{font-size:clamp(43px,10.5vw,62px);max-width:14ch;margin-bottom:15px}.cinema-copy .hero-intro{margin-bottom:18px;font-size:15px}.cinema-copy .eyebrow{margin-bottom:10px;font-size:11px}.cinema-copy .button{font-size:10px;padding:10px 13px}.cinema-cards{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:35%;overflow-x:auto;scroll-snap-type:x mandatory;padding:9px 3px 8px;gap:12px;scrollbar-width:thin;scrollbar-color:#e2c9a0 transparent}.cinema-card{scroll-snap-align:start;aspect-ratio:.79;transform:none!important}.cinema-card strong{font-size:18px}.cinema-card small{font-size:10px}.cinema-controls{margin-top:13px;gap:8px}.cinema-controls .cinema-pause{padding:0 10px}.cinema-reel-heading{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.cinema-hero *, .cinema-hero *::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}.cinema-card:hover,.cinema-card[aria-pressed="true"],.cinema-background{transform:none!important}}
 .home-story-section{padding:60px 8vw 64px;background:#fffdfa;border-bottom:1px solid var(--line)}
 .home-story-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 auto 30px;max-width:1320px}
 .home-story-heading h2{margin:8px 0 10px}
@@ -58,18 +66,9 @@
 .footer-contact .pinterest-profile-link:hover{text-decoration:underline;text-underline-offset:3px}
 .mini-cats{flex-wrap:wrap}
 @media(max-width:900px){
- .home-slider-hero .home-hero-copy{padding:36px 5vw}
- .home-slides{min-height:380px}
  .home-story-section{padding:46px 6vw}
 }
 @media(max-width:760px){
- .home-hero.home-slider-hero{grid-template-columns:1fr}
- .home-slider{grid-row:1}
- .home-slides{min-height:0;flex:auto;aspect-ratio:5/4}
- .home-slide-caption{padding:38px 18px 13px}
- .home-slider-controls{padding:2px 12px}
- .home-slider-hero .home-hero-copy{padding:32px 7vw 40px}
- .home-slider-hero h1{font-size:clamp(35px,9.5vw,48px)}
  .home-story-section{padding:40px 7vw}
  .home-story-heading{display:block;margin-bottom:22px}
  .home-story-heading>a{margin-top:16px}
@@ -91,42 +90,37 @@
   <nav class="main-nav" id="main-nav" aria-label="Navigasi utama"><a href="tentang.html">Tentang</a><a href="kucing.html">Kucing</a><a href="pet-care.html">Pet Care</a><a href="cerita.html">Cerita</a><a href="shop.html">Shop</a><a class="mobile-support" href="dukung.html">♥ Dukung</a></nav>
   <a class="header-cta" href="dukung.html"><span>♥</span> Dukung</a>
 </header><main id="main-content" tabindex="-1">
-<section class="home-hero home-slider-hero" id="beranda">
-  <div class="home-hero-copy">
-    <p class="eyebrow">Casa de Luna · rumah bagi cerita</p>
-    <h1>Setiap kucing berhak memiliki tempat untuk pulang.</h1>
-    <p class="hero-intro">Di Casa de Luna, kucing-kucing yang diselamatkan mendapatkan perawatan dan kesempatan menemukan jalan pulang.</p>
+<section class="home-hero cinema-hero" id="beranda" aria-label="Cerita Casa de Luna">
+  <div class="cinema-backdrop" aria-hidden="true">
+    <img class="cinema-background is-active" src="assets/photos/casa-hero-whatsapp.jpg" alt="" style="--focal:center 66%" fetchpriority="high" decoding="async" />
+    <img class="cinema-background" src="assets/photos/olenka-portrait.jpg" alt="" style="--focal:center 54%" fetchpriority="low" decoding="async" />
+    <img class="cinema-background" src="assets/photos/marina-portrait.jpg" alt="" style="--focal:center 43%" fetchpriority="low" decoding="async" />
+    <img class="cinema-background" src="assets/photos/jajang-close.jpg" alt="" style="--focal:center 33%" fetchpriority="low" decoding="async" />
+  </div>
+  <div class="cinema-copy" id="cinema-copy">
+    <p class="eyebrow" id="cinema-kicker">Casa de Luna · Cat sanctuary</p>
+    <h1 id="cinema-title">Rumah untuk pulang.</h1>
+    <p class="hero-intro" id="cinema-description">Setiap kucing berhak memiliki tempat untuk pulang. Di sini mereka mendapatkan perawatan, rasa aman, dan kesempatan untuk memulai kembali.</p>
     <div class="button-row">
-      <a class="button button--dark" href="dukung.html">Dukung Casa de Luna <span aria-hidden="true">♥</span></a>
-      <a class="button button--outline" href="#home-stories">Baca cerita mereka <span aria-hidden="true">→</span></a>
+      <a class="button button--dark" id="cinema-link" href="cerita.html#gallery">Jelajahi galeri <span aria-hidden="true">→</span></a>
+      <a class="button button--outline" href="dukung.html">Dukung Casa de Luna <span aria-hidden="true">♥</span></a>
     </div>
   </div>
-  <div class="home-slider" role="region" aria-roledescription="karusel" aria-label="Foto dan cerita Casa de Luna">
-    <div class="home-slides" id="home-slides" aria-live="off">
-      <a class="home-slide" href="cerita.html#gallery" style="--focal:76%" aria-label="Foto 1 dari 4: Jelajahi album Rumah Rembulan">
-        <img src="assets/photos/casa-hero-whatsapp.jpg" alt="Kucing dalam potret hitam putih" width="1054" height="1600" fetchpriority="high" decoding="async" />
-        <span class="home-slide-caption"><span><strong>Rumah Rembulan</strong><small>Jelajahi album foto kami</small></span><span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="home-slide" href="cerita.html#olenka" style="--focal:59%" aria-label="Foto 2 dari 4: Baca kisah Olenka" hidden>
-        <img src="assets/photos/olenka-portrait.jpg" alt="Olenka berbaring di lantai rumah" width="900" height="1200" loading="eager" fetchpriority="low" decoding="async" />
-        <span class="home-slide-caption"><span><strong>Olenka</strong><small>Yang jalannya tak pernah lurus</small></span><span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="home-slide" href="cerita.html#marina" style="--focal:43%" aria-label="Foto 3 dari 4: Baca kisah Marina" hidden>
-        <img src="assets/photos/marina-portrait.jpg" alt="Marina, kucing hitam-putih beristirahat" width="675" height="1200" loading="eager" fetchpriority="low" decoding="async" />
-        <span class="home-slide-caption"><span><strong>Marina</strong><small>Menari di kanopi</small></span><span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="home-slide" href="cerita.html#jajang" style="--focal:33%" aria-label="Foto 4 dari 4: Baca kisah JaJang" hidden>
-        <img src="assets/photos/jajang-close.jpg" alt="JaJang, kucing oranye di sofa" width="369" height="800" loading="eager" fetchpriority="low" decoding="async" />
-        <span class="home-slide-caption"><span><strong>JaJang</strong><small>Tamu sofa tanpa izin</small></span><span aria-hidden="true">↗</span></span>
-      </a>
+  <div class="cinema-reel" role="region" aria-roledescription="karusel" aria-label="Pilih foto dan cerita">
+    <p class="cinema-reel-heading">Jelajahi cerita kami</p>
+    <div class="cinema-cards" id="cinema-cards" hidden>
+      <button class="cinema-card" type="button" aria-pressed="true" aria-label="Tampilkan Rumah Rembulan" style="--focal:center 66%"><img src="assets/photos/casa-hero-whatsapp.jpg" alt="" decoding="async" /><small>Rumah & kehidupan</small><strong>Rumah Rembulan</strong></button>
+      <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Olenka" style="--focal:center 54%"><img src="assets/photos/olenka-portrait.jpg" alt="" decoding="async" /><small>Kisah Olenka</small><strong>Olenka</strong></button>
+      <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Marina" style="--focal:center 43%"><img src="assets/photos/marina-portrait.jpg" alt="" decoding="async" /><small>Kisah Marina</small><strong>Marina</strong></button>
+      <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan JaJang" style="--focal:center 33%"><img src="assets/photos/jajang-close.jpg" alt="" decoding="async" /><small>Kisah JaJang</small><strong>JaJang</strong></button>
     </div>
-    <div class="home-slider-controls" hidden>
-      <div class="home-slider-nav">
-        <button type="button" data-slide-prev aria-label="Foto sebelumnya" aria-controls="home-slides">←</button>
-        <span class="home-slider-count" aria-live="polite">01 / 04</span>
-        <button type="button" data-slide-next aria-label="Foto berikutnya" aria-controls="home-slides">→</button>
-      </div>
-      <button type="button" class="home-slider-pause" aria-label="Jeda pergantian foto otomatis" aria-controls="home-slides">Jeda</button>
+    <noscript><p><a href="#home-stories">Baca cerita mereka →</a></p></noscript>
+    <div class="cinema-controls" hidden>
+      <button type="button" data-cinema-prev aria-label="Cerita sebelumnya" aria-controls="cinema-copy">←</button>
+      <button type="button" data-cinema-next aria-label="Cerita berikutnya" aria-controls="cinema-copy">→</button>
+      <button type="button" class="cinema-pause" aria-label="Jeda pergantian otomatis">Jeda</button>
+      <div class="cinema-track" aria-hidden="true"><span></span></div>
+      <span class="cinema-count" aria-live="off">01 / 04</span>
     </div>
   </div>
 </section>
@@ -214,37 +208,43 @@
   <div class="footer-links"><span>Bagian dari keluarga Casa de Luna · Bogor</span><span>© <span id="year"></span> Casa de Luna</span><span><a href="kucing.html">Kucing kami</a> · <a href="dukung.html#donasi">Donasi</a> · <a href="shop.html">Shop</a> · <a href="kontak.html">Kontak &amp; kunjungan</a></span></div>
 </footer><script>
 (() => {
-  const slider=document.querySelector(".home-slider");
-  if(!slider)return;
-  const slides=[...slider.querySelectorAll(".home-slide")];
-  const controls=slider.querySelector(".home-slider-controls");
-  const count=slider.querySelector(".home-slider-count");
-  const pause=slider.querySelector(".home-slider-pause");
+  const hero=document.querySelector(".cinema-hero");
+  if(!hero)return;
+  const data=[{"title":"Rumah untuk pulang.","label":"Rumah Rembulan","kicker":"Casa de Luna · Cat sanctuary","description":"Setiap kucing berhak memiliki tempat untuk pulang. Di sini mereka mendapatkan perawatan, rasa aman, dan kesempatan untuk memulai kembali.","image":"assets/photos/casa-hero-whatsapp.jpg","alt":"Kucing dalam potret hitam putih","focal":"center 66%","link":"cerita.html#gallery","cta":"Jelajahi galeri","tag":"Rumah & kehidupan"},{"title":"Olenka","label":"Olenka","kicker":"Stories of de Luna · 02","description":"Yang jalannya tak pernah lurus. Kenali Olenka lewat kisahnya di Rumah Rembulan.","image":"assets/photos/olenka-portrait.jpg","alt":"Olenka berbaring di lantai rumah","focal":"center 54%","link":"cerita.html#olenka","cta":"Baca kisah Olenka","tag":"Kisah Olenka"},{"title":"Marina","label":"Marina","kicker":"Stories of de Luna · 03","description":"Menari di kanopi. Sebuah kisah kecil dari keseharian di Casa de Luna.","image":"assets/photos/marina-portrait.jpg","alt":"Marina, kucing hitam-putih beristirahat","focal":"center 43%","link":"cerita.html#marina","cta":"Baca kisah Marina","tag":"Kisah Marina"},{"title":"JaJang","label":"JaJang","kicker":"Stories of de Luna · 04","description":"Tamu sofa tanpa izin. Temukan kisah JaJang dan kehidupan sehari-hari di rumah kami.","image":"assets/photos/jajang-close.jpg","alt":"JaJang, kucing oranye di sofa","focal":"center 33%","link":"cerita.html#jajang","cta":"Baca kisah JaJang","tag":"Kisah JaJang"}];
+  const cards=[...hero.querySelectorAll(".cinema-card")], backgrounds=[...hero.querySelectorAll(".cinema-background")];
+  const reel=hero.querySelector(".cinema-cards"), controls=hero.querySelector(".cinema-controls"), count=hero.querySelector(".cinema-count"), pause=hero.querySelector(".cinema-pause"), track=hero.querySelector(".cinema-track span");
+  const kicker=hero.querySelector("#cinema-kicker"), title=hero.querySelector("#cinema-title"), desc=hero.querySelector("#cinema-description"), link=hero.querySelector("#cinema-link");
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   let active=0,timer=0,playing=!motion.matches,hover=false,focus=false;
-  const setActive=(next,manual=false)=>{
-    active=(next+slides.length)%slides.length;
-    slides.forEach((slide,i)=>{slide.hidden=i!==active});
+  const show=(next,manual=false)=>{
+    active=(next+data.length)%data.length;
+    const s=data[active];
+    backgrounds.forEach((image,i)=>image.classList.toggle("is-active",i===active));
+    cards.forEach((card,i)=>card.setAttribute("aria-pressed",String(i===active)));
+    kicker.textContent=s.kicker;title.textContent=s.title;desc.textContent=s.description;
+    link.href=s.link;link.firstChild.textContent=s.cta+" ";
     count.setAttribute("aria-live",manual?"polite":"off");
-    count.textContent=`${String(active+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
+    count.textContent=String(active+1).padStart(2,"0")+" / "+String(data.length).padStart(2,"0");
+    track.style.width=((active+1)*100/data.length)+"%";
+    if(reel.scrollWidth>reel.clientWidth){const card=cards[active];reel.scrollTo({left:card.offsetLeft-reel.offsetLeft,behavior:motion.matches?"auto":"smooth"})}
   };
   const sync=()=>{
     clearInterval(timer);timer=0;
     pause.textContent=playing?"Jeda":"Putar";
-    pause.setAttribute("aria-label",playing?"Jeda pergantian foto otomatis":"Putar foto otomatis");
-    if(playing&&!hover&&!focus&&!document.hidden&&!motion.matches)timer=setInterval(()=>setActive(active+1),7000);
+    pause.setAttribute("aria-label",playing?"Jeda pergantian otomatis":"Putar foto otomatis");
+    if(playing&&!hover&&!focus&&!document.hidden&&!motion.matches)timer=setInterval(()=>show(active+1),7000);
   };
-  const manual=(delta)=>{playing=false;setActive(active+delta,true);sync()};
-  slider.querySelector("[data-slide-prev]").addEventListener("click",()=>manual(-1));
-  slider.querySelector("[data-slide-next]").addEventListener("click",()=>manual(1));
+  const choose=(i)=>{playing=false;show(i,true);sync()};
+  cards.forEach((card,i)=>card.addEventListener("click",()=>choose(i)));
+  hero.querySelector("[data-cinema-prev]").addEventListener("click",()=>choose(active-1));
+  hero.querySelector("[data-cinema-next]").addEventListener("click",()=>choose(active+1));
   pause.addEventListener("click",()=>{playing=!playing;sync()});
-  slider.addEventListener("mouseenter",()=>{hover=true;sync()});
-  slider.addEventListener("mouseleave",()=>{hover=false;sync()});
-  slider.addEventListener("focusin",()=>{focus=true;sync()});
-  slider.addEventListener("focusout",event=>{if(!slider.contains(event.relatedTarget)){focus=false;sync()}});
+  hero.addEventListener("mouseenter",()=>{hover=true;sync()});
+  hero.addEventListener("mouseleave",()=>{hover=false;sync()});
+  hero.addEventListener("focusin",()=>{focus=true;sync()});
+  hero.addEventListener("focusout",event=>{if(!hero.contains(event.relatedTarget)){focus=false;sync()}});
   document.addEventListener("visibilitychange",sync);
   motion.addEventListener("change",()=>{if(motion.matches)playing=false;pause.hidden=motion.matches;sync()});
-  pause.hidden=motion.matches;
-  controls.hidden=false;setActive(0);sync();
+  pause.hidden=motion.matches;reel.hidden=false;controls.hidden=false;show(0);sync();
 })();
 </script><script src="script.js?v=20261230-final"></script></body></html>
