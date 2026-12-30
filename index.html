@@ -21,8 +21,8 @@
 .cinema-copy .button--outline{background:rgba(12,25,38,.38);border-color:rgba(255,255,255,.8);color:#fff}
 .cinema-reel{min-width:0;align-self:end}
 .cinema-reel-heading{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:15px}
-.cinema-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.1vw,18px);align-items:end}
-.cinema-card{appearance:none;display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.38);border-radius:12px;text-align:left;min-width:0;width:100%;aspect-ratio: .65;overflow:hidden;padding:12px;color:#fff;background:#172c3e;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.23);transition:transform .35s,border-color .35s,box-shadow .35s}
+.cinema-cards{--card-gap:clamp(9px,1.1vw,18px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--card-gap) - var(--card-gap) - var(--card-gap))/4);gap:var(--card-gap);align-items:end;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:3px;padding:13px 3px 8px;scrollbar-width:thin;scrollbar-color:#e2c9a0 transparent}
+.cinema-card{scroll-snap-align:start;appearance:none;display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.38);border-radius:12px;text-align:left;min-width:0;width:100%;aspect-ratio: .65;overflow:hidden;padding:12px;color:#fff;background:#172c3e;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.23);transition:transform .35s,border-color .35s,box-shadow .35s}
 .cinema-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focal,center)}
 .cinema-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,18,31,.94),rgba(7,18,31,0) 70%)}
 .cinema-card:hover,.cinema-card[aria-pressed="true"]{transform:translateY(-9px);border-color:#f0d5a6;box-shadow:0 14px 30px rgba(0,0,0,.3)}
@@ -34,7 +34,7 @@
 .cinema-controls button:hover{background:#f0d5a6;color:#132b45}
 .cinema-controls .cinema-pause{width:auto;flex:0 0 auto;padding:0 12px;border-radius:22px;font-size:12px;font-weight:600}
 .cinema-track{height:2px;background:rgba(255,255,255,.3);position:relative;flex:1;min-width:16px}
-.cinema-track span{display:block;width:25%;height:100%;background:#f0d5a6;transition:width .4s}
+.cinema-track span{display:block;width:16.6667%;height:100%;background:#f0d5a6;transition:width .4s}
 .cinema-count{color:#fff;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700;white-space:nowrap}
 .cinema-hero [hidden]{display:none!important}
 .cinema-hero :focus-visible{outline:3px solid #f0d5a6;outline-offset:4px}
@@ -96,6 +96,8 @@
     <img class="cinema-background" src="assets/photos/olenka-portrait.jpg" alt="" style="--focal:center 54%" fetchpriority="low" decoding="async" />
     <img class="cinema-background" src="assets/photos/marina-portrait.jpg" alt="" style="--focal:center 43%" fetchpriority="low" decoding="async" />
     <img class="cinema-background" src="assets/photos/jajang-close.jpg" alt="" style="--focal:center 33%" fetchpriority="low" decoding="async" />
+    <img class="cinema-background" src="assets/photos/padma-and-kittens.jpg" alt="" style="--focal:center 48%" fetchpriority="low" decoding="async" />
+    <img class="cinema-background" src="assets/photos/casa-story-02.jpg" alt="" style="--focal:center 48%" fetchpriority="low" decoding="async" />
   </div>
   <div class="cinema-copy" id="cinema-copy">
     <p class="eyebrow" id="cinema-kicker">Casa de Luna · Cat sanctuary</p>
@@ -113,6 +115,8 @@
       <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Olenka" style="--focal:center 54%"><img src="assets/photos/olenka-portrait.jpg" alt="" decoding="async" /><small>Kisah Olenka</small><strong>Olenka</strong></button>
       <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Marina" style="--focal:center 43%"><img src="assets/photos/marina-portrait.jpg" alt="" decoding="async" /><small>Kisah Marina</small><strong>Marina</strong></button>
       <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan JaJang" style="--focal:center 33%"><img src="assets/photos/jajang-close.jpg" alt="" decoding="async" /><small>Kisah JaJang</small><strong>JaJang</strong></button>
+      <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Padma" style="--focal:center 48%"><img src="assets/photos/padma-and-kittens.jpg" alt="" decoding="async" /><small>Kisah penyelamatan</small><strong>Padma</strong></button>
+      <button class="cinema-card" type="button" aria-pressed="false" aria-label="Tampilkan Gogon" style="--focal:center 48%"><img src="assets/photos/casa-story-02.jpg" alt="" decoding="async" /><small>Kisah paliatif</small><strong>Gogon</strong></button>
     </div>
     <noscript><p><a href="#home-stories">Baca cerita mereka →</a></p></noscript>
     <div class="cinema-controls" hidden>
@@ -120,7 +124,7 @@
       <button type="button" data-cinema-next aria-label="Cerita berikutnya" aria-controls="cinema-copy">→</button>
       <button type="button" class="cinema-pause" aria-label="Jeda pergantian otomatis">Jeda</button>
       <div class="cinema-track" aria-hidden="true"><span></span></div>
-      <span class="cinema-count" aria-live="off">01 / 04</span>
+      <span class="cinema-count" aria-live="off">01 / 06</span>
     </div>
   </div>
 </section>
@@ -210,7 +214,7 @@
 (() => {
   const hero=document.querySelector(".cinema-hero");
   if(!hero)return;
-  const data=[{"title":"Rumah untuk pulang.","label":"Rumah Rembulan","kicker":"Casa de Luna · Cat sanctuary","description":"Setiap kucing berhak memiliki tempat untuk pulang. Di sini mereka mendapatkan perawatan, rasa aman, dan kesempatan untuk memulai kembali.","image":"assets/photos/casa-hero-whatsapp.jpg","alt":"Kucing dalam potret hitam putih","focal":"center 66%","link":"cerita.html#gallery","cta":"Jelajahi galeri","tag":"Rumah & kehidupan"},{"title":"Olenka","label":"Olenka","kicker":"Stories of de Luna · 02","description":"Yang jalannya tak pernah lurus. Kenali Olenka lewat kisahnya di Rumah Rembulan.","image":"assets/photos/olenka-portrait.jpg","alt":"Olenka berbaring di lantai rumah","focal":"center 54%","link":"cerita.html#olenka","cta":"Baca kisah Olenka","tag":"Kisah Olenka"},{"title":"Marina","label":"Marina","kicker":"Stories of de Luna · 03","description":"Menari di kanopi. Sebuah kisah kecil dari keseharian di Casa de Luna.","image":"assets/photos/marina-portrait.jpg","alt":"Marina, kucing hitam-putih beristirahat","focal":"center 43%","link":"cerita.html#marina","cta":"Baca kisah Marina","tag":"Kisah Marina"},{"title":"JaJang","label":"JaJang","kicker":"Stories of de Luna · 04","description":"Tamu sofa tanpa izin. Temukan kisah JaJang dan kehidupan sehari-hari di rumah kami.","image":"assets/photos/jajang-close.jpg","alt":"JaJang, kucing oranye di sofa","focal":"center 33%","link":"cerita.html#jajang","cta":"Baca kisah JaJang","tag":"Kisah JaJang"}];
+  const data=[{"title":"Rumah untuk pulang.","label":"Rumah Rembulan","kicker":"Casa de Luna · Cat sanctuary","description":"Setiap kucing berhak memiliki tempat untuk pulang. Di sini mereka mendapatkan perawatan, rasa aman, dan kesempatan untuk memulai kembali.","image":"assets/photos/casa-hero-whatsapp.jpg","alt":"Kucing dalam potret hitam putih","focal":"center 66%","link":"cerita.html#gallery","cta":"Jelajahi galeri","tag":"Rumah & kehidupan"},{"title":"Olenka","label":"Olenka","kicker":"Stories of de Luna · 02","description":"Yang jalannya tak pernah lurus. Kenali Olenka lewat kisahnya di Rumah Rembulan.","image":"assets/photos/olenka-portrait.jpg","alt":"Olenka berbaring di lantai rumah","focal":"center 54%","link":"cerita.html#olenka","cta":"Baca kisah Olenka","tag":"Kisah Olenka"},{"title":"Marina","label":"Marina","kicker":"Stories of de Luna · 03","description":"Menari di kanopi. Sebuah kisah kecil dari keseharian di Casa de Luna.","image":"assets/photos/marina-portrait.jpg","alt":"Marina, kucing hitam-putih beristirahat","focal":"center 43%","link":"cerita.html#marina","cta":"Baca kisah Marina","tag":"Kisah Marina"},{"title":"JaJang","label":"JaJang","kicker":"Stories of de Luna · 04","description":"Tamu sofa tanpa izin. Temukan kisah JaJang dan kehidupan sehari-hari di rumah kami.","image":"assets/photos/jajang-close.jpg","alt":"JaJang, kucing oranye di sofa","focal":"center 33%","link":"cerita.html#jajang","cta":"Baca kisah JaJang","tag":"Kisah JaJang"},{"title":"Padma","label":"Padma","kicker":"Stories of de Luna · 05","description":"Satu pukulan, tiga kaki, satu cinta. Setelah amputasi, Padma tetap tegar dan merawat anaknya.","image":"assets/photos/padma-and-kittens.jpg","alt":"Padma bersama anak-anaknya","focal":"center 48%","link":"cerita.html#padma","cta":"Baca kisah Padma","tag":"Kisah penyelamatan"},{"title":"Gogon","label":"Gogon","kicker":"Stories of de Luna · 06","description":"Ada yang hadir sebentar, tetapi cahayanya tinggal lama. Merawat sampai akhir juga merupakan bentuk cinta.","image":"assets/photos/casa-story-02.jpg","alt":"Gogon","focal":"center 48%","link":"cerita.html#gogon","cta":"Baca kisah Gogon","tag":"Kisah paliatif"}];
   const cards=[...hero.querySelectorAll(".cinema-card")], backgrounds=[...hero.querySelectorAll(".cinema-background")];
   const reel=hero.querySelector(".cinema-cards"), controls=hero.querySelector(".cinema-controls"), count=hero.querySelector(".cinema-count"), pause=hero.querySelector(".cinema-pause"), track=hero.querySelector(".cinema-track span");
   const kicker=hero.querySelector("#cinema-kicker"), title=hero.querySelector("#cinema-title"), desc=hero.querySelector("#cinema-description"), link=hero.querySelector("#cinema-link");
@@ -226,7 +230,11 @@
     count.setAttribute("aria-live",manual?"polite":"off");
     count.textContent=String(active+1).padStart(2,"0")+" / "+String(data.length).padStart(2,"0");
     track.style.width=((active+1)*100/data.length)+"%";
-    if(reel.scrollWidth>reel.clientWidth){const card=cards[active];reel.scrollTo({left:card.offsetLeft-reel.offsetLeft,behavior:motion.matches?"auto":"smooth"})}
+    if(reel.scrollWidth>reel.clientWidth){
+      const card=cards[active], frame=reel.getBoundingClientRect(), box=card.getBoundingClientRect();
+      const delta=box.left<frame.left+3?box.left-frame.left-3:box.right>frame.right-3?box.right-frame.right+3:0;
+      if(Math.abs(delta)>1)reel.scrollTo({left:reel.scrollLeft+delta,behavior:motion.matches?"auto":"smooth"});
+    }
   };
   const sync=()=>{
     clearInterval(timer);timer=0;
