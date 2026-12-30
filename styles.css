@@ -339,3 +339,104 @@ main [hidden],.main-nav [hidden]{display:none!important}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Photo-first editorial framing: source pixels, not full-bleed enlargement.
+   Keep the six-story reel, original photographs, captions and controls. */
+body .home-hero.cinema-hero{
+  grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);
+  grid-template-areas:"copy portrait" "reel reel";
+  align-items:center;gap:30px clamp(28px,6vw,85px);
+  min-height:0;padding:clamp(38px,5vw,76px) max(6vw,calc((100% - 1160px)/2)) 38px;
+  background:linear-gradient(135deg,#132b45 0%,#1d3447 65%,#263d4e 100%);
+}
+body .cinema-hero::before{display:none}
+body .cinema-hero .cinema-backdrop{
+  position:relative;grid-area:portrait;z-index:0;inset:auto;isolation:isolate;overflow:hidden;
+  width:100%;max-width:440px;height:clamp(290px,32vw,410px);
+  justify-self:center;align-self:center;pointer-events:none;
+  background:linear-gradient(145deg,#172a3c,#263d4e);
+  border:1px solid rgba(236,214,174,.36);border-radius:4px;
+  box-shadow:0 11px 24px rgba(0,0,0,.2);
+}
+body .cinema-hero .cinema-background{
+  position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);
+  max-width:none;object-fit:scale-down;object-position:center;
+  transform:none;transition:opacity .45s ease;
+}
+body .cinema-hero .cinema-background.is-active{opacity:1;transform:none}
+body .cinema-hero .cinema-copy{grid-area:copy;align-self:center;max-width:620px;padding:0;text-shadow:none}
+body .cinema-hero .cinema-copy h1{font-size:clamp(38px,4.25vw,62px);max-width:18ch;line-height:1.06;margin-bottom:20px}
+body .cinema-hero .cinema-copy .hero-intro{max-width:48ch}
+body .cinema-hero .cinema-reel{grid-area:reel;min-width:0;width:100%;max-width:930px;justify-self:center;align-self:start}
+body .cinema-hero .cinema-reel-heading{margin-bottom:4px}
+body .cinema-hero .cinema-cards{grid-auto-columns:clamp(108px,10.8vw,140px);gap:12px;padding:10px 3px 8px}
+body .cinema-hero .cinema-card{aspect-ratio:4/5;min-height:0;border-radius:6px;padding:9px;transform:none}
+body .cinema-hero .cinema-card:hover,body .cinema-hero .cinema-card[aria-pressed="true"]{transform:translateY(-4px)}
+body .cinema-hero .cinema-card img{object-fit:cover}
+body .cinema-hero .cinema-card strong{font-size:clamp(14px,1.25vw,18px)}
+body .cinema-hero .cinema-controls{margin-top:15px}
+body .home-story-grid{max-width:1070px}
+body .home-story-image{
+  aspect-ratio:auto;height:clamp(190px,23vw,280px);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;padding:6px;background:#f0e8dc;border:1px solid var(--line);
+}
+body .home-story-image img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:scale-down;object-position:center}
+body .home-editorial-image{max-width:220px}
+body .home-editorial-image img{object-fit:scale-down;aspect-ratio:auto}
+body .cats-page-grid{max-width:1280px;margin:auto;gap:20px;padding-inline:clamp(20px,6vw,92px)}
+body .profile-card>.profile-photo{
+  width:100%;height:clamp(210px,24vw,310px);aspect-ratio:auto;
+  padding:8px;object-fit:scale-down;object-position:center;background:var(--cream)
+}
+body .page-hero--about .page-hero-photo{height:clamp(240px,29vw,380px);min-height:0;background:var(--cream)}
+body .page-hero--about .page-hero-photo img{width:100%;height:100%;min-height:0;padding:7px;object-fit:scale-down;object-position:center}
+body.story-reference-page .story-reference-card>img{
+  height:clamp(155px,18vw,215px);padding:6px;background:var(--cream);object-fit:scale-down;object-position:center;
+}
+body.story-reference-page .story-reference-support-card .story-reference-support-photo{
+  height:clamp(150px,16vw,210px);padding:6px;background:var(--cream);object-fit:scale-down;object-position:center;
+}
+body.story-reference-page .story-reference-archive .story-cover:not(.story-cover--placeholder){
+  height:clamp(230px,28vw,345px);min-height:0;max-height:345px;width:100%;max-width:320px;
+  margin-inline:auto;box-shadow:none;border:1px solid var(--line);border-radius:3px;
+}
+body.story-reference-page .story-reference-archive .story-cover:not(.story-cover--placeholder) img{
+  position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);
+  max-height:none;object-fit:scale-down;object-position:center;
+}
+body.story-reference-page .story-inline-photos img{
+  height:clamp(175px,23vw,270px);aspect-ratio:auto;object-fit:scale-down;background:var(--cream)
+}
+body.story-reference-page .story-gallery .cat-gallery-grid{max-width:1080px;margin-inline:auto}
+body.story-reference-page .story-gallery .cat-gallery-card img{
+  width:100%;height:clamp(155px,20vw,250px);aspect-ratio:auto;padding:6px;object-fit:scale-down;object-position:center;background:var(--cream)
+}
+body.story-reference-page #pinterest-portrait .story-cover{height:auto;min-height:0;max-height:none;max-width:280px;box-shadow:none}
+body.story-reference-page #pinterest-portrait .story-cover img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:scale-down}
+body .story-dialog__image{width:100%;height:100%;min-height:0;max-height:min(64vh,430px);object-fit:scale-down;object-position:center;background:var(--cream)}
+@media(max-width:900px){
+ body .home-hero.cinema-hero{gap:24px 28px;padding-inline:6vw}
+ body .cinema-hero .cinema-cards{grid-auto-columns:clamp(105px,17vw,140px)}
+}
+@media(max-width:760px){
+ body .home-hero.cinema-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "portrait" "reel";padding:32px 7vw 30px;gap:24px}
+ body .cinema-hero .cinema-copy h1{font-size:clamp(35px,9vw,48px);max-width:19ch}
+ body .cinema-hero .cinema-backdrop{height:clamp(235px,65vw,315px);max-width:390px}
+ body .cinema-hero .cinema-cards{grid-auto-columns:clamp(103px,32vw,138px);gap:10px}
+ body .cinema-hero .cinema-card,body .cinema-hero .cinema-card:hover,body .cinema-hero .cinema-card[aria-pressed="true"]{transform:none}
+ body .cinema-hero .cinema-copy .button-row{gap:9px}
+ body .cinema-hero .cinema-copy .button{width:auto;min-height:44px}
+ body .home-story-image{height:clamp(205px,61vw,280px)}
+ body .profile-card>.profile-photo{height:clamp(210px,62vw,285px)}
+ body .page-hero--about .page-hero-photo{height:285px}
+ body.story-reference-page .story-reference-card>img,body.story-reference-page .story-reference-support-card .story-reference-support-photo{height:190px}
+ body.story-reference-page .story-gallery .cat-gallery-card img{height:clamp(120px,34vw,200px)}
+ body.story-reference-page .story-reference-archive .story-cover:not(.story-cover--placeholder){height:280px}
+ body .story-dialog__image{height:clamp(210px,56vh,390px);max-height:390px}
+}
+@media(max-width:420px){
+ body .cinema-hero .cinema-copy .button-row{display:flex;flex-wrap:wrap}
+ body .cinema-hero .cinema-copy .button{flex:1 1 136px}
+ body.story-reference-page .story-reference-card>img,body.story-reference-page .story-reference-support-card .story-reference-support-photo{height:210px}
+}
+@media(prefers-reduced-motion:reduce){body .cinema-hero .cinema-background{transition:none}}
