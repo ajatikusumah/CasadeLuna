@@ -3,6 +3,7 @@ const menuToggle=document.querySelector(".menu-toggle");
 const mainNav=document.querySelector(".main-nav");
 menuToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));});
 document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("click",()=>{mainNav?.classList.remove("is-open");menuToggle?.setAttribute("aria-expanded","false");}));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mainNav?.classList.contains("is-open")){mainNav.classList.remove("is-open");menuToggle?.setAttribute("aria-expanded","false");menuToggle?.focus();}});
 const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
 
 // The public layout stays hand-designed; settings only replace copy, links and visibility.
@@ -11,7 +12,7 @@ fetch("content/settings.json?v=20261017-books-sale").then(r=>r.ok?r.json():Promi
   const announcement=document.querySelector(".announcement"); if(announcement&&id.announcement)announcement.innerHTML=`<span>✦</span> ${id.announcement} <span>✦</span>`;
   document.querySelectorAll(".brand-tagline").forEach(el=>{if(id.tagline)el.textContent=id.tagline;});
   document.querySelectorAll(".footer-quote").forEach(el=>{if(id.footerQuote)el.textContent=id.footerQuote;});
-  document.querySelectorAll(".main-nav a").forEach(link=>{const href=link.getAttribute("href")||""; const key=href.includes("tentang")?"tentang":href.includes("kucing")?"kucing":href.includes("cerita")?"cerita":href.includes("pet-care")?"petCare":href.includes("shop")?"shop":href.includes("kontak")?"kontak":"beranda"; if(menu[key])link.textContent=menu[key]; if(menu[`show${key[0].toUpperCase()+key.slice(1)}`]===false)link.hidden=true;});
+  document.querySelectorAll(".main-nav a").forEach(link=>{if(link.classList.contains("mobile-support")){if(menu.cta)link.textContent=`♥ ${menu.cta}`;return;} const href=link.getAttribute("href")||""; const key=href.includes("tentang")?"tentang":href.includes("kucing")?"kucing":href.includes("cerita")?"cerita":href.includes("pet-care")?"petCare":href.includes("shop")?"shop":href.includes("kontak")?"kontak":"beranda"; if(menu[key])link.textContent=menu[key]; if(menu[`show${key[0].toUpperCase()+key.slice(1)}`]===false)link.hidden=true;});
   document.querySelectorAll(".header-cta").forEach(el=>{if(menu.cta)el.lastChild.textContent=` ${menu.cta}`;});
   document.querySelectorAll("a[href*='wa.me']").forEach(el=>{if(contact.whatsapp){const url=new URL(el.href);url.pathname=`/${contact.whatsapp}`;el.href=url.toString();}});
   document.querySelectorAll("a[href^='mailto:']").forEach(el=>{if(contact.email){el.href=`mailto:${contact.email}`;el.textContent=contact.email;}});

@@ -265,3 +265,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-h
 .shop-book-copy .text-link{font-size:10px}
 @media(max-width:1100px){.shop-book-grid{grid-template-columns:1fr}.shop-book-card{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(max-width:600px){.shop-books-heading{margin-bottom:27px;text-align:left}.shop-book-card{grid-template-columns:1fr;gap:12px;padding:15px}.shop-book-covers{gap:12px}.shop-book-covers figcaption{font-size:11px}.shop-book-copy h3{font-size:26px}.shop-book-review{font-size:14px}}
+
+/* Simplified public navigation */
+.main-nav .mobile-support{display:none}
+@media(max-width:760px){.main-nav{visibility:hidden;max-height:calc(100dvh - 88px);overflow:auto}.main-nav.is-open{visibility:visible}.main-nav .mobile-support{display:block;color:var(--navy);font-weight:700}}
