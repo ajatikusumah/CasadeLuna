@@ -1,9 +1,18 @@
-
 const menuToggle=document.querySelector(".menu-toggle");
 const mainNav=document.querySelector(".main-nav");
-menuToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));});
-document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("click",()=>{mainNav?.classList.remove("is-open");menuToggle?.setAttribute("aria-expanded","false");}));
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mainNav?.classList.contains("is-open")){mainNav.classList.remove("is-open");menuToggle?.setAttribute("aria-expanded","false");menuToggle?.focus();}});
+const mobileNav=window.matchMedia("(max-width:900px)");
+const setMenu=(open,focus=false)=>{
+  if(!menuToggle||!mainNav)return;
+  mainNav.classList.toggle("is-open",open);
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.setAttribute("aria-label",open?"Tutup menu":"Buka menu");
+  if(focus)menuToggle.focus();
+};
+menuToggle?.addEventListener("click",()=>setMenu(!mainNav?.classList.contains("is-open")));
+document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mainNav?.classList.contains("is-open"))setMenu(false,true)});
+document.addEventListener("pointerdown",event=>{if(mainNav?.classList.contains("is-open")&&!mainNav.contains(event.target)&&!menuToggle?.contains(event.target))setMenu(false)});
+mobileNav.addEventListener("change",()=>setMenu(false));
 const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
 
 // The public layout stays hand-designed; settings only replace copy, links and visibility.
@@ -23,8 +32,9 @@ fetch("content/settings.json?v=20261017-books-sale").then(r=>r.ok?r.json():Promi
 }).catch(()=>{});
 
 const galleryContainers=document.querySelectorAll("[data-gallery=photos]");
-let galleryStoryDialog;
-const openGalleryStory=(item)=>{
+let galleryStoryDialog,lastGalleryTrigger;
+const openGalleryStory=(item,trigger)=>{
+  lastGalleryTrigger=trigger;
   if(!galleryStoryDialog){
     galleryStoryDialog=document.createElement("dialog");
     galleryStoryDialog.className="story-dialog";
@@ -33,6 +43,7 @@ const openGalleryStory=(item)=>{
     document.body.append(galleryStoryDialog);
     galleryStoryDialog.querySelector(".story-dialog__close").addEventListener("click",()=>galleryStoryDialog.close());
     galleryStoryDialog.addEventListener("click",event=>{if(event.target===galleryStoryDialog)galleryStoryDialog.close();});
+    galleryStoryDialog.addEventListener("close",()=>lastGalleryTrigger?.focus());
   }
   const image=galleryStoryDialog.querySelector(".story-dialog__image");
   image.src=item.image;image.alt=item.alt||item.caption||"Foto Casa de Luna";
@@ -43,8 +54,8 @@ const openGalleryStory=(item)=>{
 };
 const bindGalleryCard=(card,item)=>{
   card.dataset.galleryStory="true";
-  card.addEventListener("click",event=>{event.preventDefault();openGalleryStory(item);});
-  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openGalleryStory(item);}});
+  card.addEventListener("click",event=>{event.preventDefault();openGalleryStory(item,card);});
+  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openGalleryStory(item,card);}});
   if(card.tagName!=="A"){card.tabIndex=0;card.setAttribute("role","button");}
 };
 if(galleryContainers.length){
