@@ -106,3 +106,17 @@ if(heroCarousel){
   heroCarousel.addEventListener("focusout",start);
   showSlide(0);start();
 }
+
+
+// Keep the public YouTube channel visible across all page footers.
+document.querySelectorAll(".site-footer .footer-contact").forEach(footer=>{
+  const note=footer.querySelector(".footer-small");
+  if(!footer.querySelector(".youtube-link")){
+    const link=document.createElement("a");
+    link.className="instagram-link youtube-link";
+    link.href="https://youtube.com/@casadeluna-h6x?si=4On4RjnDPFstKpNl";
+    link.target="_blank";link.rel="noopener noreferrer";link.textContent="YouTube Casa de Luna ↗";
+    if(note)note.before(document.createElement("br"),link);else footer.append(document.createElement("br"),link);
+  }
+  if(note&&note.textContent.includes("YouTube"))note.textContent="Facebook segera terhubung.";
+});
