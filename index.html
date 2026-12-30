@@ -6,24 +6,75 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css?v=20261230-final" />
 <meta name="p:domain_verify" content="77114428799fdefd2e52c43c88bbd633"/>
 <style>
-/* Homepage-only layout: retain the shared site styling and editor settings. */
-.home-single-photo{margin:0;overflow:hidden;border-radius:2px;background:var(--sand);width:100%}
-.home-single-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 68%}
-.home-hero{gap:6vw;min-height:0;padding-top:68px;padding-bottom:68px}
-.home-hero .button-row{gap:10px;flex-wrap:wrap}
-.home-editorial{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:7vw;align-items:center;padding:70px 14vw;background:var(--cream);border-bottom:1px solid var(--line)}
-.home-editorial-image{display:block;overflow:hidden;width:100%;max-width:370px}
-.home-editorial-image img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.home-editorial p:not(.section-kicker){max-width:430px;color:#59656e}
+/* Homepage editorial: one photo-led hero, then a curated reading list. */
+.home-hero.home-slider-hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:0;min-height:0;padding:0;align-items:stretch;background:var(--navy);color:#fff}
+.home-slider-hero .home-hero-copy{align-self:center;padding:clamp(34px,5.5vw,84px) clamp(26px,5.5vw,84px);max-width:none}
+.home-slider-hero h1{color:#fff;font-size:clamp(36px,4.6vw,64px)}
+.home-slider-hero .eyebrow{color:#f1d19e}
+.home-slider-hero .hero-intro{color:#e4e9ed;font-size:16px;max-width:460px}
+.home-slider-hero .button-row{gap:10px}
+.home-slider-hero .button--dark{background:#f3e5d0;color:var(--navy);border-color:#f3e5d0}
+.home-slider-hero .button--outline{color:#fff;border-color:#e4e9ed}
+.home-slider-hero :focus-visible{outline-color:#f1d19e}
+.home-slider{display:flex;flex-direction:column;min-width:0;min-height:0;background:#e5d1b2;color:var(--navy)}
+.home-slides{position:relative;isolation:isolate;flex:1;min-height:420px;overflow:hidden;background:#ded6c8}
+.home-slide{display:block;position:absolute;inset:0;margin:0}
+.home-slide img{width:100%;height:100%;object-fit:cover;object-position:center var(--focal,55%)}
+.home-slide:hover img{filter:brightness(.96)}
+.home-slide:focus-visible{outline-offset:-5px}
+.home-slide:focus-visible img{outline:3px solid #f1d19e;outline-offset:-5px}
+.home-slide-caption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:45px 24px 18px;background:linear-gradient(transparent,rgba(9,23,39,.9));color:#fff}
+.home-slide-caption strong{display:block;font:600 clamp(20px,2.5vw,30px)/1.15 var(--serif)}
+.home-slide-caption small{display:block;margin-top:4px;font:500 12px/1.35 var(--sans);color:#fff}
+.home-slide-caption>span:last-child{font-size:23px}
+.home-slider-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 18px;background:var(--cream);border-top:1px solid var(--line)}
+.home-slider-controls button{min-width:44px;height:44px;border:0;background:transparent;color:var(--navy);cursor:pointer}
+.home-slider-controls button:hover{background:rgba(19,43,69,.08)}
+.home-slider-controls button:focus-visible{outline-color:var(--terracotta)}
+.home-slider-count{font-size:12px;letter-spacing:.10em;color:var(--navy);font-variant-numeric:tabular-nums}
+.home-slider-nav{display:flex;align-items:center;gap:2px}
+.home-slider-pause{font-size:12px;font-weight:600;padding:0 8px}
+.home-story-section{padding:60px 8vw 64px;background:#fffdfa;border-bottom:1px solid var(--line)}
+.home-story-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 auto 30px;max-width:1320px}
+.home-story-heading h2{margin:8px 0 10px}
+.home-story-heading p:last-child{max-width:520px;color:var(--muted);margin:0}
+.home-story-heading>a{flex-shrink:0}
+.home-story-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
+.home-story-card{min-width:0}
+.home-story-card>a{display:flex;height:100%;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:22px}
+.home-story-image{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--sand);margin-bottom:19px}
+.home-story-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center var(--story-focal,50%)}
+.home-story-card h3{font-size:clamp(21px,2.2vw,29px);margin:9px 0 10px;line-height:1.18}
+.home-story-card .home-excerpt{font-size:15px;line-height:1.65;color:var(--muted);margin-bottom:16px}
+.home-story-card .text-link{align-self:flex-start;margin-top:auto}
+.home-story-card>a:hover h3,.home-story-card>a:hover .text-link{color:var(--terracotta)}
+.home-editorial{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:5vw;align-items:center;padding:44px 14vw;background:var(--cream);border-bottom:1px solid var(--line)}
+.home-editorial-image{display:block;overflow:hidden;width:100%;max-width:240px}
+.home-editorial-image img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 35%}
+.home-editorial p:not(.section-kicker){max-width:430px;color:var(--muted)}
 .home-editorial .home-image-note{font-size:12px}
 .mini-cats{flex-wrap:wrap}
+@media(max-width:900px){
+ .home-slider-hero .home-hero-copy{padding:36px 5vw}
+ .home-slides{min-height:380px}
+ .home-story-section{padding:46px 6vw}
+}
 @media(max-width:760px){
-  .home-hero{padding:48px 8vw 54px}
-  .home-single-photo{margin-top:32px}
-  .home-single-photo img{aspect-ratio:4/3}
-  .home-editorial{grid-template-columns:1fr;gap:28px;padding:52px 9vw}
-  .home-editorial-image{max-width:100%}
-  .home-editorial-image img{aspect-ratio:2/3;max-height:460px;object-position:center}
+ .home-hero.home-slider-hero{grid-template-columns:1fr}
+ .home-slider{grid-row:1}
+ .home-slides{min-height:0;flex:auto;aspect-ratio:5/4}
+ .home-slide-caption{padding:38px 18px 13px}
+ .home-slider-controls{padding:2px 12px}
+ .home-slider-hero .home-hero-copy{padding:32px 7vw 40px}
+ .home-slider-hero h1{font-size:clamp(35px,9.5vw,48px)}
+ .home-story-section{padding:40px 7vw}
+ .home-story-heading{display:block;margin-bottom:22px}
+ .home-story-heading>a{margin-top:16px}
+ .home-story-grid{grid-template-columns:1fr;gap:26px}
+ .home-story-image{aspect-ratio:5/3;margin-bottom:15px}
+ .home-story-card h3{font-size:26px}
+ .home-editorial{grid-template-columns:1fr;gap:22px;padding:36px 7vw}
+ .home-editorial-image{max-width:230px}
 }
 </style>
 </head>
@@ -37,19 +88,83 @@
   <nav class="main-nav" id="main-nav" aria-label="Navigasi utama"><a href="tentang.html">Tentang</a><a href="kucing.html">Kucing</a><a href="pet-care.html">Pet Care</a><a href="cerita.html">Cerita</a><a href="shop.html">Shop</a><a class="mobile-support" href="dukung.html">♥ Dukung</a></nav>
   <a class="header-cta" href="dukung.html"><span>♥</span> Dukung</a>
 </header><main id="main-content" tabindex="-1">
-<section class="home-hero" id="beranda">
+<section class="home-hero home-slider-hero" id="beranda">
   <div class="home-hero-copy">
     <p class="eyebrow">Casa de Luna · rumah bagi cerita</p>
     <h1>Setiap kucing berhak memiliki tempat untuk pulang.</h1>
     <p class="hero-intro">Di Casa de Luna, kucing-kucing yang diselamatkan mendapatkan perawatan dan kesempatan menemukan jalan pulang.</p>
     <div class="button-row">
-      <a class="button button--dark" href="dukung.html">Dukung Casa de Luna <span>♥</span></a>
-      <a class="button button--outline" href="pet-care.html">Lihat layanan Pet Care <span>→</span></a>
+      <a class="button button--dark" href="dukung.html">Dukung Casa de Luna <span aria-hidden="true">♥</span></a>
+      <a class="button button--outline" href="#home-stories">Baca cerita mereka <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <figure class="home-single-photo">
-    <img src="assets/photos/casa-hero-whatsapp.jpg" alt="Kucing Casa de Luna dalam potret hitam putih" fetchpriority="high" decoding="async" />
-  </figure>
+  <div class="home-slider" role="region" aria-roledescription="karusel" aria-label="Foto dan cerita Casa de Luna">
+    <div class="home-slides" id="home-slides" aria-live="off">
+      <a class="home-slide" href="cerita.html#gallery" style="--focal:76%" aria-label="Foto 1 dari 4: Jelajahi album Rumah Rembulan">
+        <img src="assets/photos/casa-hero-whatsapp.jpg" alt="Kucing dalam potret hitam putih" width="1054" height="1600" fetchpriority="high" decoding="async" />
+        <span class="home-slide-caption"><span><strong>Rumah Rembulan</strong><small>Jelajahi album foto kami</small></span><span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="home-slide" href="cerita.html#olenka" style="--focal:59%" aria-label="Foto 2 dari 4: Baca kisah Olenka" hidden>
+        <img src="assets/photos/olenka-portrait.jpg" alt="Olenka berbaring di lantai rumah" width="900" height="1200" loading="lazy" decoding="async" />
+        <span class="home-slide-caption"><span><strong>Olenka</strong><small>Yang jalannya tak pernah lurus</small></span><span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="home-slide" href="cerita.html#marina" style="--focal:43%" aria-label="Foto 3 dari 4: Baca kisah Marina" hidden>
+        <img src="assets/photos/marina-portrait.jpg" alt="Marina, kucing hitam-putih beristirahat" width="675" height="1200" loading="lazy" decoding="async" />
+        <span class="home-slide-caption"><span><strong>Marina</strong><small>Menari di kanopi</small></span><span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="home-slide" href="cerita.html#jajang" style="--focal:33%" aria-label="Foto 4 dari 4: Baca kisah JaJang" hidden>
+        <img src="assets/photos/jajang-close.jpg" alt="JaJang, kucing oranye di sofa" width="369" height="800" loading="lazy" decoding="async" />
+        <span class="home-slide-caption"><span><strong>JaJang</strong><small>Tamu sofa tanpa izin</small></span><span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <div class="home-slider-controls" hidden>
+      <div class="home-slider-nav">
+        <button type="button" data-slide-prev aria-label="Foto sebelumnya" aria-controls="home-slides">←</button>
+        <span class="home-slider-count" aria-live="polite">01 / 04</span>
+        <button type="button" data-slide-next aria-label="Foto berikutnya" aria-controls="home-slides">→</button>
+      </div>
+      <button type="button" class="home-slider-pause" aria-label="Jeda pergantian foto otomatis" aria-controls="home-slides">Jeda</button>
+    </div>
+  </div>
+</section>
+<section class="home-story-section" id="home-stories" aria-labelledby="home-story-title">
+  <div class="home-story-heading">
+    <div>
+      <span class="section-kicker">Stories of de Luna</span>
+      <h2 id="home-story-title">Di balik setiap wajah, ada cerita.</h2>
+      <p>Cuplikan kisah penyelamatan, kehidupan sehari-hari, dan perawatan di rumah rembulan.</p>
+    </div>
+    <a class="text-link" href="cerita.html#stories">Lihat semua cerita <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="home-story-grid">
+    <article class="home-story-card">
+      <a href="cerita.html#padma">
+        <div class="home-story-image" style="--story-focal:48%"><img src="assets/photos/padma-and-kittens.jpg" alt="Padma bersama anak-anaknya" loading="lazy" decoding="async" width="739" height="1600" /></div>
+        <span class="section-kicker">Kisah penyelamatan</span>
+        <h3>Padma: satu pukulan, tiga kaki, satu cinta</h3>
+        <p class="home-excerpt">Padma datang dengan kaki yang terluka dan sedang hamil. Setelah amputasi, ia tetap tegar dan memberi kehidupan kepada anak yang membutuhkan.</p>
+        <span class="text-link">Baca kisah Padma <span aria-hidden="true">→</span></span>
+      </a>
+    </article>
+    <article class="home-story-card">
+      <a href="cerita.html#jajang">
+        <div class="home-story-image" style="--story-focal:55%"><img src="assets/photos/jajang-sofa.jpg" alt="JaJang bersantai di sofa" loading="lazy" decoding="async" width="369" height="800" /></div>
+        <span class="section-kicker">Kisah rumah</span>
+        <h3>JaJang: Tamu Sofa Tanpa Izin</h3>
+        <p class="home-excerpt">“Malam ini ditutup seperti biasanya: gorden diturunkan satu-satu, lampu dipadamkan, dan seisi rumah paham isyaratnya — waktunya tidur.”</p>
+        <span class="text-link">Baca kisah JaJang <span aria-hidden="true">→</span></span>
+      </a>
+    </article>
+    <article class="home-story-card">
+      <a href="cerita.html#dunan">
+        <div class="home-story-image" style="--story-focal:63%"><img src="assets/photos/dunan.jpg" alt="Dunan, kucing berbulu panjang" loading="lazy" decoding="async" width="1410" height="2048" /></div>
+        <span class="section-kicker">Kisah perawatan</span>
+        <h3>Diam Itu Bukan Emas: Drama Bisu Dunan</h3>
+        <p class="home-excerpt">“Empat sinyal yang datang bersamaan malam itu — buang muka, menolak makan, mengasingkan diri, menolak ajakan main — adalah bahasa yang Dunan gunakan untuk bilang ada yang salah…”</p>
+        <span class="text-link">Baca cerita Dunan <span aria-hidden="true">→</span></span>
+      </a>
+    </article>
+  </div>
 </section>
 <section class="home-section home-section--about" aria-labelledby="home-about-title">
   <div class="section-kicker">Tentang</div>
@@ -76,16 +191,16 @@
     <a class="text-link" href="pet-care.html">Layanan dan reservasi <span>→</span></a>
   </div>
 </section>
-<section class="home-editorial" id="gallery" aria-labelledby="home-story-title">
+<section class="home-editorial" id="gallery" aria-labelledby="home-portrait-title">
   <a class="home-editorial-image" href="cerita.html#pinterest-portrait" aria-label="Baca The Beauty of Curiosity">
     <img src="assets/photos/pinterest-curiosity-kitten.jpg" alt="Potret anak kucing dengan tatapan penuh rasa ingin tahu" loading="lazy" decoding="async" width="736" height="1104" />
   </a>
   <div>
-    <p class="section-kicker">Stories of de Luna</p>
-    <h2 id="home-story-title">The Beauty of Curiosity.</h2>
+    <p class="section-kicker">Koleksi potret · Pinterest</p>
+    <h2 id="home-portrait-title">The Beauty of Curiosity.</h2>
     <p>Potret kecil dari rumah rembulan. Setiap wajah menyimpan cerita yang layak didengar.</p>
     <p class="home-image-note">Potret dimodifikasi dengan AI.</p>
-    <a class="text-link" href="cerita.html">Jelajahi cerita &amp; galeri <span>→</span></a>
+    <a class="text-link" href="cerita.html#pinterest-portrait">Lihat potret &amp; cerita <span>→</span></a>
   </div>
 </section></main><footer class="site-footer">
   <a class="footer-brand" href="index.html#beranda" aria-label="Casa de Luna – Beranda">
@@ -94,4 +209,39 @@
   <div class="footer-quote">gentle care for every paw —<br />a home under the moon</div>
   <div class="footer-contact"><p>Ikuti perjalanan kami</p><a class="instagram-link" href="https://www.instagram.com/casadeluna19/" target="_blank" rel="noopener">Instagram @Casadeluna19 ↗</a><p class="footer-small">YouTube & Facebook segera terhubung.</p></div>
   <div class="footer-links"><span>Bagian dari keluarga Casa de Luna · Bogor</span><span>© <span id="year"></span> Casa de Luna</span><span><a href="kucing.html">Kucing kami</a> · <a href="dukung.html#donasi">Donasi</a> · <a href="shop.html">Shop</a> · <a href="kontak.html">Kontak &amp; kunjungan</a></span></div>
-</footer><script src="script.js?v=20261230-final"></script></body></html>
+</footer><script>
+(() => {
+  const slider=document.querySelector(".home-slider");
+  if(!slider)return;
+  const slides=[...slider.querySelectorAll(".home-slide")];
+  const controls=slider.querySelector(".home-slider-controls");
+  const count=slider.querySelector(".home-slider-count");
+  const pause=slider.querySelector(".home-slider-pause");
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let active=0,timer=0,playing=!motion.matches,hover=false,focus=false;
+  const setActive=(next,manual=false)=>{
+    active=(next+slides.length)%slides.length;
+    slides.forEach((slide,i)=>{slide.hidden=i!==active});
+    count.setAttribute("aria-live",manual?"polite":"off");
+    count.textContent=`${String(active+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
+  };
+  const sync=()=>{
+    clearInterval(timer);timer=0;
+    pause.textContent=playing?"Jeda":"Putar";
+    pause.setAttribute("aria-label",playing?"Jeda pergantian foto otomatis":"Putar foto otomatis");
+    if(playing&&!hover&&!focus&&!document.hidden&&!motion.matches)timer=setInterval(()=>setActive(active+1),7000);
+  };
+  const manual=(delta)=>{playing=false;setActive(active+delta,true);sync()};
+  slider.querySelector("[data-slide-prev]").addEventListener("click",()=>manual(-1));
+  slider.querySelector("[data-slide-next]").addEventListener("click",()=>manual(1));
+  pause.addEventListener("click",()=>{playing=!playing;sync()});
+  slider.addEventListener("mouseenter",()=>{hover=true;sync()});
+  slider.addEventListener("mouseleave",()=>{hover=false;sync()});
+  slider.addEventListener("focusin",()=>{focus=true;sync()});
+  slider.addEventListener("focusout",event=>{if(!slider.contains(event.relatedTarget)){focus=false;sync()}});
+  document.addEventListener("visibilitychange",sync);
+  motion.addEventListener("change",()=>{if(motion.matches)playing=false;pause.hidden=motion.matches;sync()});
+  pause.hidden=motion.matches;
+  controls.hidden=false;setActive(0);sync();
+})();
+</script><script src="script.js?v=20261230-final"></script></body></html>
