@@ -6,7 +6,7 @@ document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("cl
 const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
 
 // The public layout stays hand-designed; settings only replace copy, links and visibility.
-fetch("content/settings.json").then(r=>r.ok?r.json():Promise.reject()).then(settings=>{
+fetch("content/settings.json?v=20270102-feedback").then(r=>r.ok?r.json():Promise.reject()).then(settings=>{
   const id=settings.identity||{}, menu=settings.menu||{}, contact=settings.contact||{}, home=settings.home||{};
   const announcement=document.querySelector(".announcement"); if(announcement&&id.announcement)announcement.innerHTML=`<span>✦</span> ${id.announcement} <span>✦</span>`;
   document.querySelectorAll(".brand-tagline").forEach(el=>{if(id.tagline)el.textContent=id.tagline;});
@@ -63,7 +63,7 @@ if(galleryContainers.length){
 }
 
 // Apply editable copy to every public menu without changing the hand-designed layout.
-fetch("content/settings.json").then(r=>r.ok?r.json():Promise.reject()).then(settings=>{
+fetch("content/settings.json?v=20270102-feedback").then(r=>r.ok?r.json():Promise.reject()).then(settings=>{
   const p=settings.pages||{}, home=settings.home||{}, id=settings.identity||{}, contact=settings.contact||{};
   const path=location.pathname.split("/").pop()||"index.html";
   const map=path==="tentang.html"?{eyebrow:p.aboutEyebrow,title:p.aboutTitle,intro:p.aboutIntro}:path==="kucing.html"?{eyebrow:p.catsEyebrow,title:p.catsTitle,intro:p.catsIntro}:path==="cerita.html"?{eyebrow:p.storiesEyebrow,title:p.storiesTitle,intro:p.storiesIntro}:path==="pet-care.html"?{eyebrow:p.careEyebrow,title:p.careTitle,intro:p.careIntro}:path==="shop.html"?{eyebrow:p.shopEyebrow,title:p.shopTitle,intro:p.shopIntro}:path==="dukung.html"?{eyebrow:p.supportEyebrow,title:p.supportTitle,intro:p.supportIntro}:path==="kontak.html"?{eyebrow:p.contactEyebrow,title:p.contactTitle,intro:p.contactIntro}:{eyebrow:home.heroEyebrow,title:home.heroTitle,intro:home.heroIntro};

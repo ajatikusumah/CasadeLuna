@@ -26,8 +26,8 @@
     "description": "Catatan praktis untuk mengenali keadaan darurat dan menentukan kapan perlu mencari bantuan dokter hewan.",
     "image": "assets/photos/casa-story-03.jpg",
     "alt": "Cat care emergency",
-    "linkLabel": "Lihat layanan Pet Care",
-    "link": "pet-care.html"
+    "linkLabel": "Lihat panduan Pet Care",
+    "link": "pet-care.html#panduan"
   },
   {
     "id": "family",
@@ -45,7 +45,9 @@
     "title": "Padma: satu pukulan, tiga kaki, satu cinta",
     "description": "Padma datang dengan kaki yang terluka dan sedang hamil. Setelah amputasi, ia tetap tegar dan memberi kehidupan kepada anak yang membutuhkan.",
     "image": "assets/photos/padma-and-kittens.jpg",
-    "additionalImages": ["assets/photos/padma-kittens.jpg"],
+    "additionalImages": [
+      "assets/photos/padma-kittens.jpg"
+    ],
     "alt": "Padma bersama anak-anaknya",
     "linkLabel": "Baca cerita Padma",
     "link": "#padma"
@@ -72,7 +74,9 @@
     "title": "Diam Itu Bukan Emas: Drama Bisu Dunan Si Gonkor",
     "description": "Empat perubahan kecil pada perilaku Dunan menjadi bahasa paling jujur bahwa ada sesuatu yang tidak beres.",
     "image": "assets/photos/dunan.jpg",
-    "additionalImages": ["assets/photos/dunan-with-friends.jpg"],
+    "additionalImages": [
+      "assets/photos/dunan-with-friends.jpg"
+    ],
     "alt": "Dunan, kucing abu-abu Casa de Luna",
     "linkLabel": "Baca cerita Dunan",
     "link": "#dunan"
